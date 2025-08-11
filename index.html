@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Thunder</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button id="sidebar-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    
+    <div class="sidebar-overlay"></div>
+    
+    <aside class="sidebar">
+        <a href="#" class="logo-container">
+            <i class="bi bi-cloud-lightning-fill"></i>
+            <span class="logo-text">Smart Thunder</span>
+        </a>
+        <nav class="category-nav">
+            <a href="#" class="continue-watching-btn" id="continue-watching-btn" role="button" tabindex="0">
+                <div class="category-content">
+                    <i class="bi bi-play-circle-fill"></i>
+                    <span>Continue Watching</span>
+                </div>
+            </a>
+            <a href="#" class="category-item" data-genre-id="28" role="button" tabindex="0">
+                <div class="category-content">
+                    <i class="bi bi-film"></i>
+                    <span>Ação</span>
+                </div>
+            </a>
+            <a href="#" class="category-item" data-genre-id="12" role="button" tabindex="0">
+                <div class="category-content">
+                    <i class="bi bi-compass"></i>
+                    <span>Aventura</span>
+                </div>
+            </a>
+            <a href="#" class="category-item" data-genre-id="35" role="button" tabindex="0">
+                <div class="category-content">
+                    <i class="bi bi-emoji-laughing"></i>
+                    <span>Comédia</span>
+                </div>
+            </a>
+            <a href="#" class="category-item" data-genre-id="99" role="button" tabindex="0">
+                <div class="category-content">
+                    <i class="bi bi-journal-text"></i>
+                    <span>Documentário</span>
+                </div>
+            </a>
+            <a href="#" class="category-item" data-genre-id="18" role="button" tabindex="0">
+                <div class="category-content">
+                    <i class="bi bi-mask"></i>
+                    <span>Drama</span>
+                </div>
+            </a>
+            <a href="#" class="category-item" data-genre-id="10751" role="button" tabindex="0">
+                <div class="category-content">
+                    <i class="bi bi-people-fill"></i>
+                    <span>Família</span>
+                </div>
+            </a>
+            <a href="#" class="category-item" data-genre-id="14" role="button" tabindex="0">
+                <div class="category-content">
+                    <i class="bi bi-stars"></i>
+                    <span>Fantasia</span>
+                </div>
+            </a>
+            <a href="#" class="category-item" data-genre-id="878" role="button" tabindex="0">
+                <div class="category-content">
+                    <i class="bi bi-globe"></i>
+                    <span>Ficção Científica</span>
+                </div>
+            </a>
+            <a href="#" class="category-item" data-genre-id="27" role="button" tabindex="0">
+                <div class="category-content">
+                    <i class="bi bi-exclamation-diamond"></i>
+                    <span>Terror</span>
+                </div>
+            </a>
+            <a href="#" class="category-item" data-genre-id="53" role="button" tabindex="0">
+                <div class="category-content">
+                    <i class="bi bi-eye"></i>
+                    <span>Suspense</span>
+                </div>
+            </a>
+        </nav>
+    </aside>
+
+    <nav class="navbar">
+        <a href="#panel" class="nav-tab active" data-content-id="panel-content">Painel</a>
+        <a href="#support" class="nav-tab" data-content-id="support-content">Suporte</a>
+        <a id="btn-logout" class="nav-tab logout-btn">Sair</a>
+    </nav>
+
+    <main class="container" id="panel-content">
+        <div class="content-wrapper">
+        <section class="search-panel">
+            <input type="text" id="searchInput" placeholder="Digite o nome do filme ou série para buscar" autocomplete="off" />
+            <button id="searchBtn">
+                <i class="bi bi-search"></i>
+                <span>Buscar</span>
+            </button>
+        </section>
+
+        <section id="releases-section" class="carousel-section">
+            <h2>Lançamentos</h2>
+            <div id="releases-carousel" class="carousel-container">
+                <div class="loader"></div>
+            </div>
+        </section>
+
+        <section id="trending-section" class="carousel-section">
+            <h2>Top 10 da Semana</h2>
+            <div id="trending-carousel" class="carousel-container">
+                <div class="loader"></div>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <section id="results-area">
+            <p style="color: var(--text-secondary);">Os resultados da sua busca aparecerão aqui.</p>
+        </section>
+
+        <section id="mainPlayerContainer"></section>
+        </div>
+    </main>
+
+    <main class="container" id="support-content" style="display: none;">
+        <div class="support-container">
+            <div class="support-content">
+                <p class="support-text">Entre em contato com a nossa equipe de suporte através do nosso Discord.</p>
+                <a href="https://discord.gg/nqUNHqecAj" target="_blank" class="contact-button">             <i class="bi bi-chat-dots-fill"></i>
+                <span>Contatar Suporte</span>
+                </a>
+            </div>
+        </div>
+    </main>
+    
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" id="detailsClose">&times;</span>
+            <div id="details-content-container"></div>
+        </div>
+    </div>
+
+    <div id="logoutConfirmModal" class="modal">
+        <div class="modal-content">
+            <p>Tem certeza que quer sair?</p>
+            <div class="button-container">
+                <button id="confirmLogoutBtn" class="logout-confirm-btn">
+                    <i class="bi bi-box-arrow-right"></i>
+                    <span>Sim</span>
+                </button>
+                <button id="cancelLogoutBtn" class="logout-cancel-btn">
+                    <i class="bi bi-x-circle"></i>
+                    <span>Cancelar</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script type="module" src="script.js"></script>
+    <script>
+        // Função switchTab movida para o HTML para manter a compatibilidade com onclick se necessário.
+        // No entanto, é recomendado mover toda a lógica de evento para script.js se possível.
+        function switchTab(element, contentId) {
+            window.dispatchEvent(new CustomEvent('switch-tab', { detail: { element, contentId } }));
+        }
+
+        // Adiciona um listener genérico para os nav-tabs que usam data-content-id
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.nav-tab[data-content-id]').forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    switchTab(tab, tab.getAttribute('data-content-id'));
+                });
+            });
+        });
+    </script>
+</body>
+</html>
